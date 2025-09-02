@@ -1,0 +1,72 @@
+/* Main container for the progress bar */
+.progress-bar-container {
+  display: flex;
+  align-items: flex-start; /* Aligns circles and lines from the top */
+  justify-content: space-between;
+  margin: 2rem 0 3rem 0;
+  width: 100%;
+}
+
+/* Container for a single step (circle + label) */
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  width: 100px; /* Give a fixed width to prevent layout shifts */
+}
+
+/* The numbered circle indicator */
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e0e0e0; /* Default gray for pending steps */
+  border: 3px solid #e0e0e0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+  z-index: 2; /* Puts circle above the connector line */
+}
+
+/* Style for active/completed circles */
+.step-circle.active {
+  background-color: #007bff; /* Primary blue color */
+  border-color: #007bff;
+}
+
+/* The text label below each circle */
+.step-label {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #999; /* Light gray for non-current labels */
+  font-weight: 500;
+  transition: all 0.4s ease;
+}
+
+/* Style for the label of the current step */
+.step-label.current {
+  font-weight: bold;
+  color: #000; /* Black for the current label */
+}
+
+/* The line connecting two steps */
+.connector-line {
+  flex-grow: 1; /* Takes up all available space between step-items */
+  height: 4px;
+  background-color: #e0e0e0; /* Default gray */
+  position: relative;
+  top: 20px; /* Vertically aligns with the center of the 40px circles */
+  transition: background-color 0.4s ease;
+  z-index: 1; /* Puts line behind the circles */
+}
+
+/* Style for active/completed connector lines */
+.connector-line.active {
+  background-color: #007bff; /* Primary blue color */
+}

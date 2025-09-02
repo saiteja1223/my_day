@@ -1,0 +1,95 @@
+/* --- Main Container for the Form Section --- */
+.form-section {
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Section Header Styles (Same as before) --- */
+.form-section h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1a202c;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.form-section p {
+  font-size: 1rem;
+  color: #718096;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 1rem;
+}
+
+
+/* --- THE GRID CONTAINER (Initially does nothing on mobile) --- */
+.form-fields-grid {
+  /* No grid properties here by default */
+}
+
+
+/* --- Form Group & Field Styles (Mobile First) --- */
+.form-group {
+  margin-bottom: 1.25rem; /* A little less margin for a tighter feel */
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box; /* Crucial for responsive design */
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}
+
+
+/* --- RESPONSIVE TWO-COLUMN LAYOUT FOR LAPTOPS/DESKTOPS --- */
+/* This media query applies the styles ONLY when the screen is 768px wide or wider */
+
+@media (min-width: 768px) {
+  .form-fields-grid {
+    display: grid;
+    /* Create two equal-width columns */
+    grid-template-columns: 1fr 1fr; 
+    /* Add spacing between the columns and rows */
+    gap: 1.5rem 1.25rem; /* 1.5rem vertical gap, 1.25rem horizontal gap */
+  }
+
+  /* When in the grid, the bottom margin is handled by the `gap` property */
+  .form-group {
+    margin-bottom: 0;
+  }
+}
+
+
+/* --- Error Text Style (Same as before) --- */
+.error-text {
+  color: #e53e3e;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.form-group input.has-error {
+  border-color: #e53e3e;
+}
+.form-group input.has-error:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.5);
+}
